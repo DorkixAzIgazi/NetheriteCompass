@@ -1,42 +1,52 @@
 {
-  "schemaVersion": 1,
-  "id": "netherite_compass",
-  "version": "${version}",
-  "name": "Netherite Compass",
-  "description": "Adds a Netherite compass to guide you to the nearest ancient debris.",
-  "authors": ["Dorkix"],
-  "contact": {
-    "homepage": "https://fabricmc.net/",
-    "sources": "https://github.com/DorkixAzIgazi/NetheriteCompass"
-  },
-  "license": "MIT",
-  "icon": "assets/netherite_compass/icon.png",
-  "environment": "*",
-  "entrypoints": {
-    "main": ["dorkix.mods.NetheriteCompassMod"],
-    "client": ["dorkix.mods.NetheriteCompassModClient"],
-    "fabric-datagen": ["dorkix.mods.NetheriteCompassModDataGenerator"],
-    "modmenu": ["dorkix.mods.config.ModMenuIntegration"]
-  },
-  "mixins": [
-    "netherite_compass.mixins.json",
-    {
-      "config": "netherite_compass.client.mixins.json",
-      "environment": "client"
-    }
-  ],
-  "depends": {
-    "fabricloader": ">=0.19.5",
-    "minecraft": "~26.3",
-    "java": ">=25",
-    "fabric-api": "*"
-  },
-  "suggests": {
-    "another-mod": "*"
-  },
-  "custom": {
-    "modmenu": {
-      "api": true
-    }
-  }
+	"schemaVersion": 1,
+	"id": "netherite_compass",
+	"version": "${version}",
+	"name": "Netherite Compass",
+	"description": "Adds a Netherite compass to guide you to the nearest ancient debris.",
+	"authors": [
+		"Dorkix"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/DorkixAzIgazi/NetheriteCompass"
+	},
+	"license": "MIT",
+	"icon": "assets/netherite_compass/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dorkix.mods.NetheriteCompassMod"
+		],
+		"client": [
+			"dorkix.mods.NetheriteCompassModClient"
+		],
+		"fabric-datagen": [
+			"dorkix.mods.NetheriteCompassModDataGenerator"
+		],
+		"modmenu": [
+			"dorkix.mods.config.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"netherite_compass.mixins.json",
+		{
+			"config": "netherite_compass.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"another-mod": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"api": true
+		}
+	}
 }

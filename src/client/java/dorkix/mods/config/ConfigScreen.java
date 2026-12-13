@@ -52,7 +52,7 @@ public class ConfigScreen extends Screen {
         areaLabel.setX(ConfigScreen.this.width / 2 - newAreaWidth / 2);
         areaLabel.setWidth(newAreaWidth);
         areaLabel.setMessage(newAreaText);
-        warningLabel.visible = currentRadius > 8;
+        warningLabel.setVisible(currentRadius > 8);
       }
     };
     this.addRenderableWidget(chunkRadiusSlider);
@@ -72,7 +72,7 @@ public class ConfigScreen extends Screen {
     warningLabel = new StringWidget(centerX - warningWidth / 2, centerY + 25, warningWidth, 20,
         warningText,
         this.font);
-    warningLabel.visible = NetheriteCompassMod.config.chunkRadius > 8;
+    warningLabel.setVisible(NetheriteCompassMod.config.chunkRadius > 8);
     this.addRenderableWidget(warningLabel);
 
     // Save Button
@@ -90,7 +90,7 @@ public class ConfigScreen extends Screen {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+  public void extractRenderState(GuiGraphicsExtractor context) {
     int centerX = this.width / 2;
     int centerY = this.height / 2;
     int panelWidth = 400;
@@ -100,7 +100,7 @@ public class ConfigScreen extends Screen {
     context.fill(centerX - panelWidth / 2, centerY - 80, centerX + panelWidth / 2, centerY + 80, 0xC0101010);
     context.outline(centerX - panelWidth / 2, centerY - 80, panelWidth, panelHeight, 0xFF8B8B8B);
 
-    super.extractRenderState(context, mouseX, mouseY, delta);
+    super.extractRenderState(context);
   }
 
   private Component getAreaText(int radius) {
